@@ -30,5 +30,9 @@ The `day` and `year` can be supplied to run a solution for another day.
 
 ## Old solutions
 
-`_archive` contains solutions from olders years that were implemented in TypeScript.
+`_archive` contains solutions from older years:
+
+- `_archive/typescript` – 2022 and 2023 in TypeScript (Bun)
+- `_archive/rust-2021` – 2021 in Rust
+- `_archive/rust-2022` – 2022 in Rust
 
