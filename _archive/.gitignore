@@ -1,0 +1,4 @@
+node_modules/
+.input/
+.env.local
+.DS_Store

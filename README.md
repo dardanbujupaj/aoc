@@ -26,3 +26,9 @@ The `day` and `year` can be supplied to run a solution for another day.
 
 > [!NOTE]  
 > The file for the solution will be created if it doesn't exist yet.
+
+
+## Old solutions
+
+`_archive` contains solutions from olders years that were implemented in TypeScript.
+
