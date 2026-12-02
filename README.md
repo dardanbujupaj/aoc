@@ -9,7 +9,7 @@
 2. Create an `.env` file with your adventofcode.com session token.
 
 ```.env
-AOC_SESSION="yoursessiontoken"
+AOC_TOKEN="yoursessiontoken"
 ```
 
 This is needed to automatically download the puzzle inputs.
