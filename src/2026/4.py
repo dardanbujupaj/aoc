@@ -3,48 +3,27 @@ from api import get_input
 input = get_input(2026, 4)
 
 
-def check(code: str, instructions: str) -> bool:
-    if instructions == "":
-        return False
-
-    for index, c in enumerate(code):
-        if c != "?" and c != instructions[index % len(instructions)]:
-            return False
-
-    return True
-
 def shortest_instructions(code: str) -> str:
 
-    for length in range(1, len(code) + 1):
+    for length in range(1, len(code)):
         instructions = ""
 
-        try:
-            for index in range(length):
-                if code[index] == "?":
-                    # find all colors in code at repeating positions of this instruction index
-                    recurrences = {code[i] for i in range(index, len(code), length)} - {
-                        "?"
-                    }
+        for index in range(length):
+            # find all colors in code at repeating positions of this instruction index
+            recurrences = {code[i] for i in range(index, len(code), length)} - {
+                "?"
+            }
 
-                    if len(recurrences) == 0:
-                        # all ? -> doesn't matter
-                        instructions += "?"
-                    elif len(recurrences) == 1:
-                        # only one color
-                        instructions += next(iter(recurrences))
-                    else:
-                        # multiple colors -> this instruction length can't print the code
-                        raise Exception("cancel")
+            if len(recurrences) > 1:
+                # more than one colore at repeating index, this length can't work
+                break
 
-                else:
-                    instructions += code[index]
+            instructions += next(iter(recurrences), "?")
 
-            if check(code, instructions):
-                return instructions
-        except:
-            pass
+        else:
+            return instructions
 
-    raise Exception("code not found")
+    return code
 
 
 def part1() -> None:
