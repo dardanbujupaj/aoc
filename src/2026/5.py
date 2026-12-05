@@ -1,10 +1,10 @@
 
 from api import get_input
 
-input = get_input(2026, 5)
+puzzle_input = get_input(2026, 5)
 
 def part1() -> None:
-    print("part1")
+    pass
 
 def part2() -> None:
-    print("part2")
+    pass
