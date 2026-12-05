@@ -1,5 +1,5 @@
 from api import get_input
-from utils import grid_contains, griderator
+from utils import griderator
 
 input = get_input(2026, 3)
 
@@ -27,39 +27,35 @@ def part1() -> None:
 
 def part2() -> None:
     print("part2")
-    grid = parse_input(input)
+    trees: list[tuple[int, int]] = []
+
+    for y, line in enumerate(input.splitlines()):
+        for x, char in enumerate(line):
+            if char == "#":
+                trees.append((x, y))
+
+    treeset = set(trees)
 
     squares = 0
 
-    for x, y in griderator(len(grid[0]), len(grid)):
-        if not grid[y][x]:
-            continue
+    for index, p1 in enumerate(trees):
+        for p2 in [
+            tree for tree in trees if tree[0] > p1[0] and tree[1] >= p1[1]
+        ]:  # only need to check trees to the right and at least same y
+            (x1, y1) = p1
+            (x2, y2) = p2
 
-        for size in range(len(grid)):
-            for dy in range(size):
-                dx = size - dy
+            # rotation offset base off pair
+            dx = x2 - x1
+            dy = y2 - y1
 
-                p1 = (x + dx, y + dy)
-                p2 = (
-                    x - dy,
-                    y + dx,
-                )
-                p3 = (x + dx - dy, y + dx + dy)
+            # apply rotation
+            p3 = (x1 - dy, y1 + dx)
+            p4 = (x1 + dx - dy, y1 + dx + dy)
 
-                if not grid_contains(grid, p1) or not grid_contains(grid, p2) or not grid_contains(grid, p3):
-                    continue
-
-                if (
-                    grid[p1[1]][p1[0]]
-                    and grid[p2[1]][p2[0]]
-                    and grid[p3[1]][p3[0]]
-                ):
-                    # print(x, y, dx, dy)
-                    # for py in range(len(grid)):
-                    #     for px in range(len(grid)):
-                    #         print("o" if (px, py) in {(x, y), p1, p2, p3} else ".", end="")
-                    #     print()
-
-                    squares += 1
+            # check if trees exist
+            if p3 in treeset and p4 in treeset:
+                # print(p1, p2, p3, p4)
+                squares += 1
 
     print(squares)
